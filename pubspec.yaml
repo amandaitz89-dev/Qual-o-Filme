@@ -1,0 +1,6 @@
+name: qual_e_o_filme
+description: Quiz Qual e o Filme em Dart - Desafio 2.
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
