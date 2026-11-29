@@ -1,7 +1,8 @@
 # Qual é o Filme? — Quiz em Dart
 
-**Integrantes:** Amanda Araújo Almeida  
-**Trilha:** Desenvolvimento Mobile
+**Integrante:** Amanda Araújo Almeida  
+**Trilha:** Desenvolvimento Mobile  
+**Página Online:** [https://amandaitz89-dev.github.io/Qual-o-Filme/](https://amandaitz89-dev.github.io/Qual-o-Filme/)
 
 ## Sobre o Quiz
 O **Qual é o Filme?** é um jogo de perguntas e respostas em Dart no terminal sobre filmes e séries, em que o jogador lê pistas e tenta acertar a alternativa correta.
@@ -15,5 +16,5 @@ O **Qual é o Filme?** é um jogo de perguntas e respostas em Dart no terminal s
 
 ## Uso de IA
 - **Como ajudou:** Auxiliou na organização das pastas (`bin/` e `lib/`), na criação das perguntas e na validação das respostas no terminal.
-- **O que adaptamos:** Definimos o nome **Qual é o Filme?**, ajustamos as mensagens exibidas ao jogador e estruturamos o repositório.
-- **Como verificamos:** Executamos o comando `dart run` testando respostas vazias, inválidas, maiúsculas/minúsculas e o cálculo final de acertos.
+- **O que adaptei:** Defini o nome **Qual é o Filme?**, ajustei as mensagens exibidas ao jogador, incluí a versão web e estruturei o repositório.
+- **Como verifiquei:** Executei o comando `dart run` testando respostas vazias, inválidas, maiúsculas/minúsculas e o cálculo final de acertos.
