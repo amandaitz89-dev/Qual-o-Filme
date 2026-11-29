@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qual é o Filme? — Quiz</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      background: #111315;
+      color: #e6e8eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #1b1e22;
+      border: 1px solid #2e333a;
+      border-radius: 14px;
+      padding: 26px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    h1 {
+      text-align: center;
+      color: #f3f4f6;
+      margin-top: 0;
+      font-size: 26px;
+      letter-spacing: 0.4px;
+    }
+    p#progresso {
+      color: #9aa2ad;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    h3#texto-pergunta {
+      color: #f3f4f6;
+      line-height: 1.45;
+      margin-top: 0;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #3a4048;
+      background: #24282e;
+      color: #f3f4f6;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    input::placeholder {
+      color: #7c8490;
+    }
+    input:focus {
+      outline: none;
+      border-color: #6b7280;
+    }
+    button.opcao-btn {
+      width: 100%;
+      padding: 13px 14px;
+      margin-top: 9px;
+      border: 1px solid #363c44;
+      border-radius: 8px;
+      background: #24282e;
+      color: #e6e8eb;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    button.opcao-btn:hover:not(:disabled) {
+      background: #2e333b;
+      border-color: #6b7280;
+    }
+    button.opcao-btn:disabled {
+      cursor: default;
+    }
+    button.correta {
+      background: #1b3628 !important;
+      border-color: #3b7a57 !important;
+      color: #d8f3e3 !important;
+      font-weight: bold;
+    }
+    button.errada {
+      background: #3a1d20 !important;
+      border-color: #8c3b42 !important;
+      color: #f7d6d9 !important;
+    }
+    .btn-principal {
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      background: #2d3748;
+      color: #f9fafb;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-principal:hover {
+      background: #374151;
+      border-color: #6b7280;
+    }
+    .feedback {
+      margin-top: 16px;
+      font-weight: bold;
+      min-height: 24px;
+      font-size: 15px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Qual é o Filme?</h1>
+
+    <div id="tela-inicio">
+      <p>Digite seu nome para começar o quiz:</p>
+      <input type="text" id="nome-jogador" placeholder="Seu nome">
+      <button class="btn-principal" onclick="iniciarJogo()">Começar Quiz</button>
+    </div>
+
+    <div id="tela-jogo" class="hidden">
+      <p id="progresso"></p>
+      <h3 id="texto-pergunta"></h3>
+      <div id="opcoes"></div>
+      <p class="feedback" id="feedback"></p>
+      <button id="btn-proximo" class="btn-principal hidden" onclick="proximaPergunta()">Próximo</button>
+    </div>
+
+    <div id="tela-fim" class="hidden">
+      <h2 id="resultado-titulo"></h2>
+      <p id="resultado-texto"></p>
+      <button class="btn-principal" onclick="reiniciar()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const perguntas = [
+      {
+        pergunta: "Um bilionário vestido de morcego combate o crime à noite nas ruas de Gotham. Qual é o filme?",
+        alternativas: ["A) Homem de Ferro", "B) Batman", "C) Sherlock Holmes", "D) Demolidor"],
+        correta: 1
+      },
+      {
+        pergunta: "Um jovem órfão descobre que é bruxo e vai estudar na escola de magia de Hogwarts. Qual é a história?",
+        alternativas: ["A) Percy Jackson", "B) O Senhor dos Anéis", "C) Harry Potter", "D) As Crônicas de Nárnia"],
+        correta: 2
+      },
+      {
+        pergunta: "Um grupo de amigos passa anos se reunindo e tomando café num sofá gigante em Nova York. Qual é o título?",
+        alternativas: ["A) How I Met Your Mother", "B) The Big Bang Theory", "C) Friends", "D) New Girl"],
+        correta: 2
+      },
+      {
+        pergunta: "Um patrulheiro espacial de brinquedo descobre que não voa de verdade, apenas cai com estilo. Qual é o filme?",
+        alternativas: ["A) Toy Story", "B) WALL-E", "C) Monstros S.A.", "D) Carros"],
+        correta: 0
+      },
+      {
+        pergunta: "Quatro tartarugas mutantes treinadas por um mestre rato enfrentam vilões e adoram pizza. Qual é o filme?",
+        alternativas: ["A) Os Caça-Fantasmas", "B) As Tartarugas Ninja", "C) Power Rangers", "D) Guardiões da Galáxia"],
+        correta: 1
+      }
+    ];
+
+    let nome = "";
+    let indice = 0;
+    let acertos = 0;
+    let respondido = false;
+
+    function iniciarJogo() {
+      const input = document.getElementById("nome-jogador").value.trim();
+      if (!input) {
+        alert("Digite seu nome para começar!");
+        return;
+      }
+      nome = input;
+      indice = 0;
+      acertos = 0;
+      document.getElementById("tela-inicio").classList.add("hidden");
+      document.getElementById("tela-fim").classList.add("hidden");
+      document.getElementById("tela-jogo").classList.remove("hidden");
+      mostrarPergunta();
+    }
+
+    function mostrarPergunta() {
+      respondido = false;
+      const atual = perguntas[indice];
+      document.getElementById("progresso").textContent = `Pergunta ${indice + 1} de ${perguntas.length}`;
+      document.getElementById("texto-pergunta").textContent = atual.pergunta;
+      document.getElementById("feedback").textContent = "";
+
+      const btnProximo = document.getElementById("btn-proximo");
+      btnProximo.classList.add("hidden");
+      btnProximo.textContent = (indice === perguntas.length - 1) ? "Ver Resultado" : "Próximo";
+
+      const divOpcoes = document.getElementById("opcoes");
+      divOpcoes.innerHTML = "";
+
+      atual.alternativas.forEach((texto, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opcao-btn";
+        btn.textContent = texto;
+        btn.onclick = () => responder(i, btn);
+        divOpcoes.appendChild(btn);
+      });
+    }
+
+    function responder(escolha, botaoClicado) {
+      if (respondido) return;
+      respondido = true;
+
+      const atual = perguntas[indice];
+      const fb = document.getElementById("feedback");
+      const todosBotoes = document.querySelectorAll(".opcao-btn");
+
+      todosBotoes.forEach((b, i) => {
+        b.disabled = true;
+        if (i === atual.correta) {
+          b.classList.add("correta");
+        }
+      });
+
+      if (escolha === atual.correta) {
+        acertos++;
+        fb.style.color = "#86efac";
+        fb.textContent = `Acertou, ${nome}!`;
+      } else {
+        botaoClicado.classList.add("errada");
+        fb.style.color = "#fca5a5";
+        fb.textContent = `Errou! A correta era: ${atual.alternativas[atual.correta]}`;
+      }
+
+      document.getElementById("btn-proximo").classList.remove("hidden");
+    }
+
+    function proximaPergunta() {
+      indice++;
+      if (indice < perguntas.length) {
+        mostrarPergunta();
+      } else {
+        finalizar();
+      }
+    }
+
+    function finalizar() {
+      document.getElementById("tela-jogo").classList.add("hidden");
+      document.getElementById("tela-fim").classList.remove("hidden");
+      document.getElementById("resultado-titulo").textContent = `Fim de jogo, ${nome}!`;
+      document.getElementById("resultado-texto").textContent =
+        `Você acertou ${acertos} de ${perguntas.length} perguntas.`;
+    }
+
+    function reiniciar() {
+      document.getElementById("tela-fim").classList.add("hidden");
+      document.getElementById("tela-inicio").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
