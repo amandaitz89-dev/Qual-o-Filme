@@ -1,6 +1,6 @@
 # Qual é o Filme? — Quiz em Dart
 
-**Integrantes:** Amanda Araújo Almeida e [Nome da Dupla]  
+**Integrantes:** Amanda Araújo Almeida  
 **Trilha:** Desenvolvimento Mobile
 
 ## Sobre o Quiz
